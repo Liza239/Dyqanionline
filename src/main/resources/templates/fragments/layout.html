@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+
+<body>
+
+<!--navbar-->
+<nav th:fragment="narbar" class="navbar">
+    <div class="logo" th:text="${shopname}">Dyqani Online</div>
+    <ul>
+        <li th:each="link : ${navLinks}">
+            <a th:href="https://localhost:8080" th:text="${link.teksti}">Ballina</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- HEADER (merr titullin dhe nëntitullin si parametra) -->
+<header th:fragment="header(titulli, nentitulli" class="header">
+    <h1 th:text="${titulli}">Titulli</h1>
+    <p th:text="${nentitulli}">Nentitulli</p>
+    <a th:href="@{/produktet}" class="btn">Shiko butonet</a>
+</header>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h3></h3>
+        <p></p>
+    </div>
+    <div>
+        <h3>Kontakti</h3>
+        <p>info@dyqanionline.com</p>
+        <p>Ferizaj, Kosove</p>
+    </div>
+    <p class="footer-fund"> 2026 <span th:text="${shopName}">Dyqani Online</span>. Te gjitha te drejtat e rezervuara </p>
+</footer>
+</body>
+</html>
