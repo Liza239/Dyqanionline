@@ -1,5 +1,10 @@
 package com.universum;
 
+import com.universum.model.Clothing;
+import com.universum.model.Customer;
+import com.universum.model.Footwear;
+import com.universum.model.Product;
+
 public class Main {
 
     public static void main(String[] args) {
