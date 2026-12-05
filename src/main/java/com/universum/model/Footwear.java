@@ -9,7 +9,9 @@ public class Footwear extends Product {
         setShoeSize(shoeSize);
     }
 
-    public int getShoeSize() { return shoeSize; }
+    public int getShoeSize() {
+        return shoeSize;
+    }
 
     public void setShoeSize(int shoeSize) {
         if (shoeSize < 20 || shoeSize > 50) {

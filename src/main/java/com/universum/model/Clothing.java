@@ -11,8 +11,12 @@ public class Clothing extends Product {
         setColor(color);
     }
 
-    public String getSize() { return size; }
-    public String getColor() { return color; }
+    public String getSize() {
+        return size;
+    }
+    public String getColor() {
+        return color;
+    }
 
     public void setSize(String size) {
         if (size == null || !size.matches("XS|S|M|L|XL|XXL")) {

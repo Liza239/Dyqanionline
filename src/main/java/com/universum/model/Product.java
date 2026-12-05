@@ -2,7 +2,7 @@ package com.universum.model;
 
 import java.util.Objects;
 
-public class Product {
+public class abstract Product {
 
     private final int id;
     private String name;
@@ -49,8 +49,6 @@ public class Product {
         return quantity > 0 && stock >= quantity;
     }
 
-
-
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Emri i produktit nuk mund të jetë bosh.");
@@ -62,14 +60,12 @@ public class Product {
         this.description = (description == null) ? "" : description.trim();
     }
 
-
     public void setPrice(double price) {
         if (price <= 0) {
             throw new IllegalArgumentException("Çmimi duhet të jetë më i madh se 0.");
         }
         this.price = price;
     }
-
 
     public void setStock(int stock) {
         if (stock < 0) {
@@ -85,7 +81,7 @@ public class Product {
         stock += quantity;
     }
 
-    public void decreaseStock(int quantity) {
+     public void decreaseStock(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
         }
@@ -95,7 +91,7 @@ public class Product {
         stock -= quantity;
     }
 
-    public abstract String getSizaLabel();
+    public abstract String getSizeLabel();
 
     @Override
     public boolean equals(Object o) {
