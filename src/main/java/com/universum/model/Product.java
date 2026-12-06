@@ -2,7 +2,7 @@ package com.universum.model;
 
 import java.util.Objects;
 
-public class abstract Product {
+public class Product {
 
     private final int id;
     private String name;

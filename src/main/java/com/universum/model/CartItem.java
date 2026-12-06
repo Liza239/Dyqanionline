@@ -2,7 +2,7 @@ package com.universum.model;
 
 public class CartItem {
 
-    private final Product product;
+    private final com.universum.model.Product product;
     private int quantity;
 
     public CartItem(Product product, int quantity) {
