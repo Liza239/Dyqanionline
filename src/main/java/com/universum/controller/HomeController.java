@@ -1,25 +1,27 @@
-package com.universum.controller;
+package src.main.java.com.universum.controller;
 
-import org.springframework.sterotype.Controller;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
 import java.util.List;
 
 @Controller
 public class HomeController {
 
-    // Përkohesisht të dhëna provë. me vone i marrim nga productservice/ baza e te dhenave
-    public record ProductKarte(String emri, double cmimi) { }
+    // Përkohësisht të dhëna provë; më vonë vijnë nga ProductService / baza
+    public record ProduktKarte(String emri, double cmimi) { }
 
     @GetMapping("/")
     public String ballina(Model model) {
+        model.addAttribute("shopName", "Beyond Dreams Everyday");
         model.addAttribute("titulli", "Veshje të reja për sezonin dimëror");
-        model.addAttribute("nëntitulli", "Zbulo koleksionin tonë dhe porosit nga kudo.");
-        model.addAttribute("Produktet", List.of(
+        model.addAttribute("nentitulli", "Zbulo koleksionin tonë dhe porosit nga kudo.");
+        model.addAttribute("produktet", List.of(
                 new ProduktKarte("Xhaketë dimri", 49.99),
-                new ProductKarte("Xhamper", 19.99),
-                new ProductKarte("Pantolla", 19.99)
+                new ProduktKarte("Xhamper", 19.99),
+                new ProduktKarte("Pantallona", 19.99)
         ));
-        return "home";    //kërkon templates/home.html
+        return "home"; // kërkon templates/home.html
     }
 }

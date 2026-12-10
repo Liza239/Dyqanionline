@@ -16,7 +16,7 @@ public class CartItem {
         this.quantity = quantity;
     }
 
-    public Product getProduct() {
+    public com.universum.model.Product getProduct() {
         return product;
     }
 

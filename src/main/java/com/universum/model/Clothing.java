@@ -1,6 +1,6 @@
-package com.universum.model;
+package src.main.java.com.universum.model;
 
-public class Clothing extends Product {
+public class Clothing extends com.universum.model.Product {
     private String size;
     private String color;
 
