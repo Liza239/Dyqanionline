@@ -43,20 +43,16 @@ public class User {
     }
 
     public void setUsername(String username) {
-        if (username == null || username.isBosh()){
-            throw new IllegalArgumentException(
-                    "username nuk mund të jetë bosh");
+        if (username == null || username.isBlank()){
+            throw new IllegalArgumentException("username nuk mund të jetë bosh");
         }
-
-        this username = username.trim;
+        this.username = username.trim();
     }
 
     public void setPasswordHash(String passwordHash) {
         if (passwordHash == null || passwordHash.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Fjalekalimi nuk mund të bosh.")
+            throw new IllegalArgumentException("Fjalekalimi nuk mund të jetë bosh.");
         }
-
         this.passwordHash = passwordHash;
     }
 
