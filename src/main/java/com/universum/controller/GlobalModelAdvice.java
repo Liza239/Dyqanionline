@@ -1,26 +1,27 @@
-package com.universum.contoller;
+package com.universum.controller;
 
 import com.universum.model.NavLink;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import java.util.list;
 
-@ContollerAdvice
+import java.util.List;
+
+@ControllerAdvice
 public class GlobalModelAdvice {
 
     @ModelAttribute("shopName")
-    public String shopname(){
-        return "Dyqani Online";
+    public String shopName() {
+        return "Beyond Dreams Everyday";
     }
 
-    @ModelAttribute("navLink")
-    public List<NavLink> navLinks(){
+    @ModelAttribute("navLinks")
+    public List<NavLink> navLinks() {
         return List.of(
                 new NavLink("Ballina", "/"),
                 new NavLink("Produktet", "/produktet"),
-                new NavLink("Reth nesh", "/reth-nesh"),
+                new NavLink("Rreth nesh", "/reth-nesh"),
                 new NavLink("Kontakti", "/kontakt"),
                 new NavLink("Shporta", "/shporta")
         );
-    };
-};
+    }
+}

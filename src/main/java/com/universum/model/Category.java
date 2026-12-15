@@ -16,7 +16,7 @@ public class Category {
 
         this.id = id;
         setName(name);
-        SetDescription(description);
+        setDescription(description);
     }
 
     public int getId() {

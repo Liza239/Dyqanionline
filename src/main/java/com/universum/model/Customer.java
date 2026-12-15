@@ -13,7 +13,9 @@ public class Customer {
     private String email;
     private String address;
     private String phone;
+
     private final LocalDate registeredOn;
+
     private final List<Order> orders = new ArrayList<>();
     private final ShoppingCart cart = new ShoppingCart();
 
@@ -88,29 +90,10 @@ public class Customer {
         if (order == null) {
             throw new IllegalArgumentException("Porosia nuk mund të jetë null.");
         }
-        orders.add(order);
-    }
 
-    public Order placeOrder(int orderId) {
-        if (cart.isEmpty()) {
-            throw new IllegalStateException("Shporta është bosh.");
+        if (!orders.contain(order)) {
+            orders.add(order);
         }
-
-        for (CartItem ci : cart.getItems()) {
-            if (!ci.getProduct().hasStock(ci.getQuantity())) {
-                throw new IllegalStateException(
-                        "Stok i pamjaftueshëm për: " + ci.getProduct().getName());
-            }
-        }
-
-        Order order = new Order(orderId, this); // shton vetveten te orders
-        for (CartItem ci : cart.getItems()) {
-            ci.getProduct().reduceStock(ci.getQuantity());
-            order.addItem(new OrderItem(ci.getProduct(), ci.getQuantity()));
-        }
-
-        cart.clear();
-        return order;
     }
 
     public List<Order> getOrders() {
@@ -122,7 +105,9 @@ public class Customer {
     }
 
     public double getTotalSpent() {
-        return orders.stream().mapToDouble(Order::getTotal).sum();
+        return orders.stream()
+                .mapToDouble(Order::getTotal)
+                .sum();
     }
 
     @Override
@@ -140,7 +125,9 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "Customer{id=" + id + ", name='" + name + "', email='" + email
+        return "Customer{id=" + id
+                + ", name='" + name
+                + "', email='" + email
                 + "', address='" + address + "'}";
     }
 }

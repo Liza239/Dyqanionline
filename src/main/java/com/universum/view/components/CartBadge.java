@@ -1,9 +1,21 @@
+
 package com.universum.view.components;
 
-import com.universum.view.MainLayout;
-
 public class CartBadge {
-    public static String of (int count) {
-        return "<p>Artikuj në shportë: <strong>" + count + "</strong></p>";
+
+    private CartBadge() {
+    }
+
+    public static String of(int count) {
+
+        if (count < 0) {
+            throw new IllegalArgumentException(
+                    "Numri i artikujve nuk mund të jetë negativ."
+            );
+        }
+
+        return "<p>Artikuj në shportë: <strong>"
+                + count +
+                "</strong></p>";
     }
 }
