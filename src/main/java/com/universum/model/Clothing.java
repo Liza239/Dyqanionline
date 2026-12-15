@@ -1,11 +1,20 @@
 package com.universum.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Clothing extends Product {
     private String size;
     private String color;
 
-    public Clothing(int id, String name, String description, double price, int stock,
-                    String size, String color) {
+    @JsonCreater
+    public Clothing(@JsonProperty("id") int id,
+                    @JsonProperty("name") String name,
+                    @JsonProperty("description") String description,
+                    @JsonProperty("price") double price,
+                    @JsonProperty("stock") int stock,
+                    @JsonProperty("size") String size,
+                    @JsonProperty("color") String color,) {
         super(id, name, description, price, stock);
         setSize(size);
         setColor(color);

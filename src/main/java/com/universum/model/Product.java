@@ -1,6 +1,16 @@
 package com.universum.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
 import java.util.Objects;
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+@JsonSubTypes({
+        @JsonSybTypes.Type(value = Clothing.class, name = "clothing"),
+        @JsonSubTypes.Type(value = Footwear.class, name = "footwear")
+})
 
 public abstract class Product {
 
@@ -43,6 +53,7 @@ public abstract class Product {
     }
 
     // kontrollon nese produkti eshte ne dispozicion
+    @JsonIgnore
     public boolean isAvailable() {
         return stock > 0;
     }
@@ -65,7 +76,7 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
-        if (!Double.isFinite(price || price <= 0)) {
+        if (!Double.isFinite(price) || price <= 0) {
             throw new IllegalArgumentException("Çmimi duhet të jetë më i madh se 0.");
         }
         this.price = price;
@@ -98,6 +109,7 @@ public abstract class Product {
     }
 
     // metode abstrakte qe implementohet nga klasat bije
+   @JsonIgnore
     public abstract String getSizeLabel();
 
     @Override
