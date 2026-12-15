@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ShoppingCartTest {
 
-    private final Product xhakete = new Product(1, "Xhaketë dimërore", "Madhësia M", 60.0, 5);
-    private final Product bluze = new Product(2, "Bluzë me mëngë të gjata", "Madhësia S", 20.0, 10);
+    private final Product xhakete = new Product(1, "Xhaketë dimërore", "Madhësia M", 60.0, 5, "M", "E zeze");
+    private final Product bluze = new Product(2, "Bluzë me mëngë të gjata", "Madhësia S", 20.0, 10, "M", "E zeze";
     private final Customer customer =
             new Customer(1, "Arben Krasniqi", "arben@email.com", "Prishtinë");
 

@@ -1,5 +1,7 @@
 package com.universum.model;
 
+import java.util.Objects;
+
 public class User {
 
     private final int id;
@@ -46,7 +48,14 @@ public class User {
         if (username == null || username.isBlank()){
             throw new IllegalArgumentException("username nuk mund të jetë bosh");
         }
-        this.username = username.trim();
+
+        String trimmedUsername = username.trim();
+
+        if (trimmedUsername.contains(" ")) {
+            throw new IllegalArgumentException("Username num mund te permbaje hapesira.");
+        }
+
+        this.username = trimmedUsername;
     }
 
     public void setPasswordHash(String passwordHash) {
@@ -67,6 +76,22 @@ public class User {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+
+    @Override
+    public boolean equals(Object 0) {
+        if (this == 0) return true;
+        if (!(o instanceof User)) return false;
+
+        User user = (User) o;
+        return id = user.id;
+
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override

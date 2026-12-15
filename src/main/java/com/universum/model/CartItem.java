@@ -12,11 +12,13 @@ public class CartItem {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
         }
+
         this.product = product;
         this.quantity = quantity;
     }
 
-    public com.universum.model.Product getProduct() {
+    // getters
+    public Product getProduct() {
         return product;
     }
 
@@ -24,6 +26,7 @@ public class CartItem {
         return quantity;
     }
 
+    // ndryshon sasine
     public void setQuantity(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
@@ -31,13 +34,16 @@ public class CartItem {
         this.quantity = quantity;
     }
 
+    //shton sasine
     public void addQuantity(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Sasia për shtim duhet të jetë më e madhe se 0.");
         }
-        this.quantity += amount;
+
+        quantity = Math.addExact(quantity, amount);
     }
 
+    //logarit cmimin total te artikullit
     public double getSubtotal() {
         return product.getPrice() * quantity;
     }

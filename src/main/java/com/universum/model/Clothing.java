@@ -11,6 +11,7 @@ public class Clothing extends Product {
         setColor(color);
     }
 
+    // getters
     public String getSize() {
         return size;
     }
@@ -18,6 +19,7 @@ public class Clothing extends Product {
         return color;
     }
 
+    //seters
     public void setSize(String size) {
         if (size == null || !size.matches("XS|S|M|L|XL|XXL")) {
             throw new IllegalArgumentException(
@@ -33,6 +35,7 @@ public class Clothing extends Product {
         this.color = color.trim();
     }
 
+    //implementimi i metodes abstrakte nga product
     @Override
     public String getSizeLabel() {
         return size + ", " + color;

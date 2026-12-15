@@ -5,6 +5,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ProductTest {
 
+    //klase ndihmese vetem per teste
+    private static class TestProduct extends Product {
+
+        public TestProduct(int id, String name, String description, double price, int stock) {
+            super(id, name, description, price, stock);
+        }
+
+        @Override
+        public String getSizeLabel() {
+            return "Test size";
+        }
+    }
+
     @Test
     void krijimiMeTeDhenaTeVlefshme() {
         Product p = new Product(1, "Xhaketë dimërore", "Xhaketë e ngrohtë, madhësia M", 59.99, 10);
@@ -27,7 +40,7 @@ class ProductTest {
     }
 
     @Test
-    void emriBosHedhGabim() {
+    void emriBoshHedhGabim() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Product(1, " ", "", 20, 10));
     }

@@ -9,10 +9,12 @@ public class Footwear extends Product {
         setShoeSize(shoeSize);
     }
 
+    //getter
     public int getShoeSize() {
         return shoeSize;
     }
 
+    // setter
     public void setShoeSize(int shoeSize) {
         if (shoeSize < 20 || shoeSize > 50) {
             throw new IllegalArgumentException(
@@ -21,6 +23,7 @@ public class Footwear extends Product {
         this.shoeSize = shoeSize;
     }
 
+    //implementimi i metodes abstrakte nga product
     @Override
     public String getSizeLabel() {
         return "nr. " + shoeSize;

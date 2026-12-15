@@ -21,6 +21,7 @@ public abstract class Product {
         setStock(stock);
     }
 
+    // getters
     public int getId() {
         return id;
     }
@@ -41,14 +42,17 @@ public abstract class Product {
         return stock;
     }
 
+    // kontrollon nese produkti eshte ne dispozicion
     public boolean isAvailable() {
         return stock > 0;
     }
 
+    //kontollon nese ka stock te mjaftueshem
     public boolean hasStock(int quantity){
         return quantity > 0 && stock >= quantity;
     }
 
+    //setters
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Emri i produktit nuk mund të jetë bosh.");
@@ -74,6 +78,7 @@ public abstract class Product {
         this.stock = stock;
     }
 
+    //rritja e stokut
     public void increaseStock(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
@@ -81,6 +86,7 @@ public abstract class Product {
         stock = Math.addExact(stock, quantity);
     }
 
+    //zvogelimi i stokut
      public void decreaseStock(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
@@ -91,12 +97,17 @@ public abstract class Product {
         stock -= quantity;
     }
 
+    // metode abstrakte qe implementohet nga klasat bije
     public abstract String getSizeLabel();
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Product)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Product)) {
+            return false;
+        }
         Product product = (Product) o;
         return id == product.id;
     }

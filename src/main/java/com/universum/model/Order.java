@@ -1,109 +1,96 @@
 package com.universum.model;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
-public class Product {
+public class Order {
 
     private final int id;
-    private String name;
-    private String description;
-    private double price;
-    private int stock;
+    private final Customer customer;
+    private final List<OrderItem> items;
+    private final LocalDateTime orderDate;
+    private OrderStatus status;
 
-    public Product(int id, String name, String description, double price, int stock) {
+    public Order(int id, Customer customer, List<OrderItem> items) {
+
         if (id <= 0) {
-            throw new IllegalArgumentException("ID duhet të jetë më e madhe se 0.");
+            throw new IllegalArgumentException(
+                    "ID e porosisë duhet të jetë më e madhe se 0.");
         }
+
+        if (customer == null) {
+            throw new IllegalArgumentException(
+                    "Klienti nuk mund të jetë null.");
+        }
+
+        if (items == null || items.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Porosia duhet të përmbajë së paku një produkt.");
+        }
+
+        if (items.contains(null)) {
+            throw new IllegalArgumentException(
+                    "Lista nuk mund të përmbajë artikuj null.");
+        }
+
         this.id = id;
-        setName(name);
-        setDescription(description);
-        setPrice(price);
-        setStock(stock);
+        this.customer = customer;
+        this.items = new ArrayList<>(items);
+        this.orderDate = LocalDateTime.now();
+        this.status = OrderStatus.PENDING;
     }
 
     public int getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public String getDescription(){
-        return description;
+    public List<OrderItem> getItems() {
+        return Collections.unmodifiableList(items);
     }
 
-    public double getPrice(){
-        return price;
+    public LocalDateTime getOrderDate() {
+        return orderDate;
     }
 
-    public int getStock() {
-        return stock;
+    public OrderStatus getStatus() {
+        return status;
     }
 
-    public boolean isAvailable() {
-        return stock > 0;
-    }
-
-    public boolean hasStock(int quantity){
-        return quantity > 0 && stock >= quantity;
-    }
-
-
-
-    public void setName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Emri i produktit nuk mund të jetë bosh.");
+    public void setStatus(OrderStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException(
+                    "Statusi nuk mund të jetë null.");
         }
-        this.name = name.trim();
+
+        this.status = status;
     }
 
-    public void setDescription(String description) {
-        this.description = (description == null) ? "" : description.trim();
+    public double getTotal() {
+        return items.stream()
+                .mapToDouble(OrderItem::getSubtotal)
+                .sum();
     }
 
-
-    public void setPrice(double price) {
-        if (price <= 0) {
-            throw new IllegalArgumentException("Çmimi duhet të jetë më i madh se 0.");
-        }
-        this.price = price;
+    public int getTotalItems() {
+        return items.stream()
+                .mapToInt(OrderItem::getQuantity)
+                .sum();
     }
 
-
-    public void setStock(int stock) {
-        if (stock < 0) {
-            throw new IllegalArgumentException("Stoku nuk mund të jetë negativ.");
-        }
-        this.stock = stock;
-    }
-
-    public void increaseStock(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
-        }
-        stock += quantity;
-    }
-
-    public void decreaseStock(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
-        }
-        if (stock < quantity) {
-            throw new IllegalStateException("Nuk ka stok të mjaftueshëm.");
-        }
-        stock -= quantity;
-    }
-
-    public String getSizeLabel() {
-        return "Standard";
-    }
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Product)) return false;
-        Product product = (Product) o;
-        return id == product.id;
+        if (!(o instanceof Order)) return false;
+
+        Order order = (Order) o;
+        return id == order.id;
     }
 
     @Override
@@ -111,8 +98,15 @@ public class Product {
         return Objects.hash(id);
     }
 
+    @Override
     public String toString() {
-        return getClass().getSimpleName() + "{id=" + id + ", name='" + name
-                + "', size=" + getSizeLabel() + ", price=" + price + ", stock=" + stock + "}";
+        return "Order{" +
+                "id=" + id +
+                ", customer=" + customer.getName() +
+                ", items=" + items +
+                ", orderDate=" + orderDate +
+                ", status=" + status +
+                ", total=" + getTotal() +
+                '}';
     }
 }

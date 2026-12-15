@@ -8,7 +8,9 @@ public class ShoppingCart {
 
     private final List<CartItem> items = new ArrayList<>();
 
+    // shton product ne shport
     public void addProduct(Product product, int quantity) {
+
         if (product == null) {
             throw new IllegalArgumentException("Produkti nuk mund të jetë null.");
         }
@@ -39,6 +41,7 @@ public class ShoppingCart {
         }
     }
 
+    //heq produktin nga shport
     public void removeProduct(Product product) {
 
         if (product == null) {
@@ -46,9 +49,11 @@ public class ShoppingCart {
         }
 
         items.removeIf(item ->
-                item.getProduct().equals(product));
+                item.getProduct().equals(product)
+        );
     }
 
+    //perditeson sasine e produktit
     public void updateQuantity(Product product, int quantity) {
 
         if (product == null) {
@@ -66,37 +71,42 @@ public class ShoppingCart {
         }
 
         if (!product.hasStock(quantity)) {
-            throw new IllegalStateException("Stok i pamjaftueshëm për: "
-                            + product.getName());
+            throw new IllegalStateException("Stok i pamjaftueshëm për: " + product.getName());
         }
 
         item.setQuantity(quantity);
     }
 
+    // logarit totelin e shportes
     public double getTotal() {
         return items.stream()
                 .mapToDouble(CartItem::getSubtotal)
                 .sum();
     }
 
+    // kthen numrin total te artikujve
     public int getTotalItems() {
         return items.stream()
                 .mapToInt(CartItem::getQuantity)
                 .sum();
     }
 
+    // kthen nese shporta eshte bosh
     public boolean isEmpty() {
         return items.isEmpty();
     }
 
+    // zbraz shporten
     public void clear() {
         items.clear();
     }
 
+    // kthen artikujt e shportes
     public List<CartItem> getItems() {
         return Collections.unmodifiableList(items);
     }
 
+    //kerkon nje product ne shport
     private CartItem find(Product product) {
 
         for (CartItem item : items) {

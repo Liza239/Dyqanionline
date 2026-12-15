@@ -30,6 +30,7 @@ public class Customer {
         this.registeredOn = LocalDate.now();
     }
 
+    //getters
     public int getId() {
         return id;
     }
@@ -38,44 +39,16 @@ public class Customer {
         return name;
     }
 
-    public void setName(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Emri nuk mund të jetë bosh.");
-        }
-        this.name = name.trim();
-    }
-
     public String getEmail() {
         return email;
-    }
-
-    public void setEmail(String email) {
-        if (email == null || !email.trim().matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
-            throw new IllegalArgumentException("Email-i nuk është në format të vlefshëm.");
-        }
-        this.email = email.trim();
     }
 
     public String getAddress() {
         return address;
     }
 
-    public void setAddress(String address) {
-        if (address == null || address.isBlank()) {
-            throw new IllegalArgumentException("Adresa nuk mund të jetë bosh.");
-        }
-        this.address = address.trim();
-    }
-
     public String getPhone() {
         return phone;
-    }
-
-    public void setPhone(String phone) {
-        if (phone == null || !phone.trim().matches("^\\+?[0-9]{8,15}$")) {
-            throw new IllegalArgumentException("Numri i telefonit nuk është i vlefshëm.");
-        }
-        this.phone = phone.trim();
     }
 
     public LocalDate getRegisteredOn() {
@@ -86,6 +59,37 @@ public class Customer {
         return cart;
     }
 
+    // setters
+    public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Emri nuk mund të jetë bosh.");
+        }
+        this.name = name.trim();
+    }
+
+    public void setEmail(String email) {
+        if (email == null || !email.trim().matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
+            throw new IllegalArgumentException("Email-i nuk është në format të vlefshëm.");
+        }
+        this.email = email.trim();
+    }
+
+    public void setAddress(String address) {
+        if (address == null || address.isBlank()) {
+            throw new IllegalArgumentException("Adresa nuk mund të jetë bosh.");
+        }
+        this.address = address.trim();
+    }
+
+
+    public void setPhone(String phone) {
+        if (phone == null || !phone.trim().matches("^\\+?[0-9]{8,15}$")) {
+            throw new IllegalArgumentException("Numri i telefonit nuk është i vlefshëm.");
+        }
+        this.phone = phone.trim();
+    }
+
+    // shton nje porosi te klientit
     public void addOrder(Order order) {
         if (order == null) {
             throw new IllegalArgumentException("Porosia nuk mund të jetë null.");
@@ -96,14 +100,17 @@ public class Customer {
         }
     }
 
+    // kthen listen e porosive
     public List<Order> getOrders() {
         return Collections.unmodifiableList(orders);
     }
 
+    // numri total i porosive
     public int getNumberOfOrders() {
         return orders.size();
     }
 
+    // shuma totale e porosive
     public double getTotalSpent() {
         return orders.stream()
                 .mapToDouble(Order::getTotal)
@@ -112,8 +119,12 @@ public class Customer {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Customer)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Customer)) {
+            return false;
+        }
         Customer other = (Customer) o;
         return id == other.id;
     }
