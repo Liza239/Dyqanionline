@@ -40,6 +40,12 @@ class ProductTest {
     }
 
     @Test
+    void cmimiZeroNaHedhGabim() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new TestProduct(1, "Bluze", "", 0, 10));
+    }
+
+    @Test
     void emriBoshHedhGabim() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Product(1, " ", "", 20, 10));
@@ -81,5 +87,14 @@ class ProductTest {
         Product p = new Product(1, "Xhinse", "", 39.99, 10);
         p.increaseStock(5);
         assertEquals(15, p.getStock());
+    }
+
+    @Test
+    void equalsKrahasonVetemId() {
+        Product a = new TestProduct(1, "A", "", 10, 1);
+        Product b = new TestProduct(1, "B", "", 20, 2);
+        Product c = new TestProduct(2, "A", "", 10, 1);
+        assertEquals(a, b);
+        asserNotEquals(a, c);
     }
 }

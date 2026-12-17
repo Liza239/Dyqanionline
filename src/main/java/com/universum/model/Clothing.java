@@ -2,6 +2,7 @@ package com.universum.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.universum.exception.ValidimiException;
 
 public class Clothing extends Product {
     private String size;

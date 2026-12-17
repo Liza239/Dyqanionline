@@ -3,6 +3,8 @@ package com.universum.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.universum.exception.StokPaMjaftueshemException;
+import com.universum.exception.ValidimiException;
 
 import java.util.Objects;
 
@@ -22,7 +24,7 @@ public abstract class Product {
 
     public Product(int id, String name, String description, double price, int stock) {
         if (id <= 0) {
-            throw new IllegalArgumentException("ID duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("ID duhet të jetë më e madhe se 0.");
         }
         this.id = id;
         setName(name);
@@ -66,7 +68,7 @@ public abstract class Product {
     //setters
     public void setName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Emri i produktit nuk mund të jetë bosh.");
+            throw new ValidimiException("Emri i produktit nuk mund të jetë bosh.");
         }
         this.name = name.trim();
     }
@@ -77,14 +79,14 @@ public abstract class Product {
 
     public void setPrice(double price) {
         if (!Double.isFinite(price) || price <= 0) {
-            throw new IllegalArgumentException("Çmimi duhet të jetë më i madh se 0.");
+            throw new ValidimiException("Çmimi duhet të jetë më i madh se 0.");
         }
         this.price = price;
     }
 
     public void setStock(int stock) {
         if (stock < 0) {
-            throw new IllegalArgumentException("Stoku nuk mund të jetë negativ.");
+            throw new ValidimiException("Stoku nuk mund të jetë negativ.");
         }
         this.stock = stock;
     }
@@ -92,7 +94,7 @@ public abstract class Product {
     //rritja e stokut
     public void increaseStock(int quantity) {
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
         }
         stock = Math.addExact(stock, quantity);
     }
@@ -100,10 +102,10 @@ public abstract class Product {
     //zvogelimi i stokut
      public void decreaseStock(int quantity) {
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
         }
         if (quantity > stock) {
-            throw new IllegalStateException("Nuk ka stok të mjaftueshëm.");
+            throw new StokPamjaftueshemException("Nuk ka stok të mjaftueshëm.");
         }
         stock -= quantity;
     }
