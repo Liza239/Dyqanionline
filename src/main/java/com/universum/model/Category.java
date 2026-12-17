@@ -12,7 +12,6 @@ public class Category {
         if (id <= 0) {
             throw new IllegalArgumentException("ID duhet të jetë më e madhe se 0.");
         }
-
         this.id = id;
         setName(name);
         setDescription(description);
@@ -34,21 +33,17 @@ public class Category {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Emri i kategorisë nuk mund të jetë bosh.");
         }
-
         this.name = name.trim();
     }
 
     public void setDescription(String description) {
-        this.description = description == null
-                ? "" : description.trim();
+        this.description = description == null ? "" : description.trim();
     }
-
 
     @Override
     public boolean equals(Object o) {
-        if (this == 0) return true;
+        if (this == o) return true;
         if (!(o instanceof Category)) return false;
-
         Category category = (Category) o;
         return id == category.id;
     }
@@ -61,7 +56,7 @@ public class Category {
     @Override
     public String toString() {
         return "Category{id=" + id
-                + ", name'" + name
+                + ", name='" + name
                 + "', description='" + description + "'}";
     }
 }

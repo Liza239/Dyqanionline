@@ -1,7 +1,7 @@
 package com.universum.exception;
 
-public class StokPamjaftueshemException extends IllegalStateException{
-    public StokPamjaftueshemException(String message) {
+public class StokPaMjaftueshemException extends IllegalStateException {
+    public StokPaMjaftueshemException(String message) {
         super(message);
     }
 }

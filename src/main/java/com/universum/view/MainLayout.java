@@ -161,5 +161,3 @@ public class MainLayout {
                 "\" required></label></p>";
     }
 }
-
-

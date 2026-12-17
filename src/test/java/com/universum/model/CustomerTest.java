@@ -6,17 +6,17 @@ import static org.junit.jupiter.api.Assertions.*;
 class CustomerTest {
 
     @Test
-    void krijimiMeTeDhenaTevlefshme(){
-        Customer c = new Customer( 1, "Arben Krasniqi", "arben@email.com", "Prishtinë");
+    void krijimiMeTeDhenaTeVlefshme() {
+        Customer c = new Customer(1, "Arben Krasniqi", "arben@email.com", "Prishtinë");
         assertEquals("Arben Krasniqi", c.getName());
-        assertEquals("Arben@email.com", c.getEmail());
-        asserEquals("Prishtinë", c.getLocation());
+        assertEquals("arben@email.com", c.getEmail());
+        assertEquals("Prishtinë", c.getAddress());
     }
 
     @Test
     void emailGabuarHedhGabim() {
         assertThrows(IllegalArgumentException.class,
-                () -> nwe Customer(1, "Arben", "email-i-gabuar", "Prishtinë"));
+                () -> new Customer(1, "Arben", "email-i-gabuar", "Prishtinë"));
     }
 
     @Test

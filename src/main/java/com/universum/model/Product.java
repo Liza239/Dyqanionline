@@ -10,10 +10,9 @@ import java.util.Objects;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
-        @JsonSybTypes.Type(value = Clothing.class, name = "clothing"),
+        @JsonSubTypes.Type(value = Clothing.class, name = "clothing"),
         @JsonSubTypes.Type(value = Footwear.class, name = "footwear")
 })
-
 public abstract class Product {
 
     private final int id;
@@ -42,11 +41,11 @@ public abstract class Product {
         return name;
     }
 
-    public String getDescription(){
+    public String getDescription() {
         return description;
     }
 
-    public double getPrice(){
+    public double getPrice() {
         return price;
     }
 
@@ -60,12 +59,12 @@ public abstract class Product {
         return stock > 0;
     }
 
-    //kontollon nese ka stock te mjaftueshem
-    public boolean hasStock(int quantity){
+    // kontrollon nese ka stok te mjaftueshem
+    public boolean hasStock(int quantity) {
         return quantity > 0 && stock >= quantity;
     }
 
-    //setters
+    // setters
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new ValidimiException("Emri i produktit nuk mund të jetë bosh.");
@@ -91,7 +90,7 @@ public abstract class Product {
         this.stock = stock;
     }
 
-    //rritja e stokut
+    // rritja e stokut
     public void increaseStock(int quantity) {
         if (quantity <= 0) {
             throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
@@ -99,19 +98,19 @@ public abstract class Product {
         stock = Math.addExact(stock, quantity);
     }
 
-    //zvogelimi i stokut
-     public void decreaseStock(int quantity) {
+    // zvogelimi i stokut
+    public void decreaseStock(int quantity) {
         if (quantity <= 0) {
             throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
         }
         if (quantity > stock) {
-            throw new StokPamjaftueshemException("Nuk ka stok të mjaftueshëm.");
+            throw new StokPaMjaftueshemException("Nuk ka stok të mjaftueshëm.");
         }
         stock -= quantity;
     }
 
     // metode abstrakte qe implementohet nga klasat bije
-   @JsonIgnore
+    @JsonIgnore
     public abstract String getSizeLabel();
 
     @Override
@@ -131,6 +130,7 @@ public abstract class Product {
         return Objects.hash(id);
     }
 
+    @Override
     public String toString() {
         return getClass().getSimpleName()
                 + "{id=" + id

@@ -1,5 +1,8 @@
 package com.universum.model;
 
+import com.universum.exception.ShportaBosheException;
+import com.universum.exception.StokPaMjaftueshemException;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -30,7 +33,7 @@ public class Customer {
         this.registeredOn = LocalDate.now();
     }
 
-    //getters
+    // getters
     public int getId() {
         return id;
     }
@@ -81,7 +84,6 @@ public class Customer {
         this.address = address.trim();
     }
 
-
     public void setPhone(String phone) {
         if (phone == null || !phone.trim().matches("^\\+?[0-9]{8,15}$")) {
             throw new IllegalArgumentException("Numri i telefonit nuk është i vlefshëm.");
@@ -94,10 +96,37 @@ public class Customer {
         if (order == null) {
             throw new IllegalArgumentException("Porosia nuk mund të jetë null.");
         }
-
-        if (!orders.contain(order)) {
+        if (!orders.contains(order)) {
             orders.add(order);
         }
+    }
+
+    // krijon porosine nga shporta dhe ul stokun
+    public Order placeOrder(int orderId) {
+        if (cart.isEmpty()) {
+            throw new ShportaBosheException("Shporta është bosh.");
+        }
+
+        List<OrderItem> orderItems = new ArrayList<>();
+
+        for (CartItem item : cart.getItems()) {
+            Product product = item.getProduct();
+            if (!product.hasStock(item.getQuantity())) {
+                throw new StokPaMjaftueshemException("Stok i pamjaftueshëm për: " + product.getName());
+            }
+            orderItems.add(new OrderItem(orderItems.size() + 1, product,
+                    item.getQuantity(), product.getPrice()));
+        }
+
+        Order order = new Order(orderId, this, orderItems);
+
+        for (OrderItem item : orderItems) {
+            item.getProduct().decreaseStock(item.getQuantity());
+        }
+
+        addOrder(order);
+        cart.clear();
+        return order;
     }
 
     // kthen listen e porosive
@@ -119,12 +148,8 @@ public class Customer {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Customer)) {
-            return false;
-        }
+        if (this == o) return true;
+        if (!(o instanceof Customer)) return false;
         Customer other = (Customer) o;
         return id == other.id;
     }

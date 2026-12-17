@@ -18,7 +18,7 @@ public class Footwear extends Product {
         setShoeSize(shoeSize);
     }
 
-    //getter
+    // getter
     public int getShoeSize() {
         return shoeSize;
     }
@@ -26,13 +26,12 @@ public class Footwear extends Product {
     // setter
     public void setShoeSize(int shoeSize) {
         if (shoeSize < 20 || shoeSize > 50) {
-            throw new IllegalArgumentException(
-                    "Numri i këpucës duhet të jetë mes 20 dhe 50.");
+            throw new ValidimiException("Numri i këpucës duhet të jetë mes 20 dhe 50.");
         }
         this.shoeSize = shoeSize;
     }
 
-    //implementimi i metodes abstrakte nga product
+    // implementimi i metodes abstrakte nga Product
     @Override
     public String getSizeLabel() {
         return "nr. " + shoeSize;

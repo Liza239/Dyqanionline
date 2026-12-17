@@ -1,5 +1,7 @@
 package com.universum.model;
 
+import com.universum.exception.ValidimiException;
+
 import java.util.Objects;
 
 public class User {
@@ -11,12 +13,9 @@ public class User {
     private boolean active;
 
     public User(int id, String username, String passwordHash, Role role) {
-
         if (id <= 0) {
-            throw new IllegalArgumentException(
-                    "ID duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("ID duhet të jetë më e madhe se 0.");
         }
-
         this.id = id;
         setUsername(username);
         setPasswordHash(passwordHash);
@@ -45,32 +44,27 @@ public class User {
     }
 
     public void setUsername(String username) {
-        if (username == null || username.isBlank()){
-            throw new IllegalArgumentException("username nuk mund të jetë bosh");
+        if (username == null || username.isBlank()) {
+            throw new ValidimiException("Username nuk mund të jetë bosh.");
         }
-
         String trimmedUsername = username.trim();
-
         if (trimmedUsername.contains(" ")) {
-            throw new IllegalArgumentException("Username num mund te permbaje hapesira.");
+            throw new ValidimiException("Username nuk mund të përmbajë hapësira.");
         }
-
         this.username = trimmedUsername;
     }
 
     public void setPasswordHash(String passwordHash) {
         if (passwordHash == null || passwordHash.isBlank()) {
-            throw new IllegalArgumentException("Fjalekalimi nuk mund të jetë bosh.");
+            throw new ValidimiException("Fjalëkalimi nuk mund të jetë bosh.");
         }
         this.passwordHash = passwordHash;
     }
 
     public void setRole(Role role) {
         if (role == null) {
-            throw new IllegalArgumentException(
-                    "Roli nuk mund të jetë bosh.");
+            throw new ValidimiException("Roli nuk mund të jetë bosh.");
         }
-
         this.role = role;
     }
 
@@ -78,15 +72,12 @@ public class User {
         this.active = active;
     }
 
-
     @Override
-    public boolean equals(Object 0) {
-        if (this == 0) return true;
+    public boolean equals(Object o) {
+        if (this == o) return true;
         if (!(o instanceof User)) return false;
-
         User user = (User) o;
-        return id = user.id;
-
+        return id == user.id;
     }
 
     @Override
@@ -98,7 +89,7 @@ public class User {
     public String toString() {
         return "User{id=" + id
                 + ", username='" + username
-                + "', role='" + role
+                + "', role=" + role
                 + ", active=" + active + "}";
     }
 }

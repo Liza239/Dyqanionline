@@ -82,3 +82,4 @@ class FootwearTest {
         assertTrue(tekst.contains("Sneakers"));
         assertTrue(tekst.contains("nr. 42"));
     }
+}

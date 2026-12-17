@@ -8,14 +8,14 @@ public class Clothing extends Product {
     private String size;
     private String color;
 
-    @JsonCreater
+    @JsonCreator
     public Clothing(@JsonProperty("id") int id,
                     @JsonProperty("name") String name,
                     @JsonProperty("description") String description,
                     @JsonProperty("price") double price,
                     @JsonProperty("stock") int stock,
                     @JsonProperty("size") String size,
-                    @JsonProperty("color") String color,) {
+                    @JsonProperty("color") String color) {
         super(id, name, description, price, stock);
         setSize(size);
         setColor(color);
@@ -25,27 +25,27 @@ public class Clothing extends Product {
     public String getSize() {
         return size;
     }
+
     public String getColor() {
         return color;
     }
 
-    //seters
+    // setters
     public void setSize(String size) {
         if (size == null || !size.matches("XS|S|M|L|XL|XXL")) {
-            throw new IllegalArgumentException(
-                    "Madhësia duhet të jetë XS, S, M, L, XL ose XXL.");
+            throw new ValidimiException("Madhësia duhet të jetë XS, S, M, L, XL ose XXL.");
         }
         this.size = size;
     }
 
     public void setColor(String color) {
         if (color == null || color.isBlank()) {
-            throw new IllegalArgumentException("Ngjyra nuk mund të jetë bosh.");
+            throw new ValidimiException("Ngjyra nuk mund të jetë bosh.");
         }
         this.color = color.trim();
     }
 
-    //implementimi i metodes abstrakte nga product
+    // implementimi i metodes abstrakte nga Product
     @Override
     public String getSizeLabel() {
         return size + ", " + color;

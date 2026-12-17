@@ -1,4 +1,3 @@
-
 package com.universum.model;
 
 public class OrderItem {

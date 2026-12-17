@@ -1,16 +1,31 @@
 package com.universum.view.components;
 
-import com.universum.view.MainLayout;
-
 public class NavLink {
+    private final String label;
+    private final String url;
 
-    private NavLink() {
+    public NavLink(String label, String url) {
+        this.label = label;
+        this.url = url;
     }
 
-    public static String of(String url, String text) {
+    // kthen linkun si HTML: se pari url, pastaj teksti
+    public static String of(String url, String label) {
+        return "<a href=\"" + escape(url) + "\">" + escape(label) + "</a>";
+    }
 
-        return "<a href=\"" + MainLayout.esc(url) + "\">"
-                + MainLayout.esc(text) +
-                "</a>";
+    private static String escape(String text) {
+        return text.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;");
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public String getUrl() {
+        return url;
     }
 }

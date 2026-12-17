@@ -1,5 +1,8 @@
 package com.universum.model;
 
+import com.universum.exception.StokPaMjaftueshemException;
+import com.universum.exception.ValidimiException;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -8,30 +11,27 @@ public class ShoppingCart {
 
     private final List<CartItem> items = new ArrayList<>();
 
-    // shton product ne shport
+    // shton produkt ne shporte
     public void addProduct(Product product, int quantity) {
-
         if (product == null) {
-            throw new IllegalArgumentException("Produkti nuk mund të jetë null.");
+            throw new ValidimiException("Produkti nuk mund të jetë null.");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
         }
 
         CartItem existing = find(product);
         int alreadyInCart = (existing == null) ? 0 : existing.getQuantity();
-
         int newQuantity;
 
         try {
             newQuantity = Math.addExact(alreadyInCart, quantity);
-        } catch (ArtichmeticException){
-            throw new IllegalArgumentException('Sasia totale eshte shume e madhe.');
+        } catch (ArithmeticException e) {
+            throw new ValidimiException("Sasia totale është shumë e madhe.");
         }
 
         if (!product.hasStock(newQuantity)) {
-            throw new IllegalStateException(
-                    "Stok i pamjaftueshëm për: " + product.getName());
+            throw new StokPaMjaftueshemException("Stok i pamjaftueshëm për: " + product.getName());
         }
 
         if (existing != null) {
@@ -41,43 +41,35 @@ public class ShoppingCart {
         }
     }
 
-    //heq produktin nga shport
+    // heq produktin nga shporta
     public void removeProduct(Product product) {
-
         if (product == null) {
-            throw new IllegalArgumentException("Produkti nuk mund të jetë null.");
+            throw new ValidimiException("Produkti nuk mund të jetë null.");
         }
-
-        items.removeIf(item ->
-                item.getProduct().equals(product)
-        );
+        items.removeIf(item -> item.getProduct().equals(product));
     }
 
-    //perditeson sasine e produktit
+    // perditeson sasine e produktit
     public void updateQuantity(Product product, int quantity) {
-
         if (product == null) {
-            throw new IllegalArgumentException("Produkti nuk mund të jetë null.");
+            throw new ValidimiException("Produkti nuk mund të jetë null.");
         }
-
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Sasia duhet të jetë më e madhe se 0.");
+            throw new ValidimiException("Sasia duhet të jetë më e madhe se 0.");
         }
 
         CartItem item = find(product);
 
         if (item == null) {
-            throw new IllegalArgumentException("Produkti nuk gjendet në shportë.");
+            throw new ValidimiException("Produkti nuk gjendet në shportë.");
         }
-
         if (!product.hasStock(quantity)) {
-            throw new IllegalStateException("Stok i pamjaftueshëm për: " + product.getName());
+            throw new StokPaMjaftueshemException("Stok i pamjaftueshëm për: " + product.getName());
         }
-
         item.setQuantity(quantity);
     }
 
-    // logarit totelin e shportes
+    // llogarit totalin e shportes
     public double getTotal() {
         return items.stream()
                 .mapToDouble(CartItem::getSubtotal)
@@ -91,24 +83,20 @@ public class ShoppingCart {
                 .sum();
     }
 
-    // kthen nese shporta eshte bosh
     public boolean isEmpty() {
         return items.isEmpty();
     }
 
-    // zbraz shporten
     public void clear() {
         items.clear();
     }
 
-    // kthen artikujt e shportes
     public List<CartItem> getItems() {
         return Collections.unmodifiableList(items);
     }
 
-    //kerkon nje product ne shport
+    // kerkon nje produkt ne shporte
     private CartItem find(Product product) {
-
         for (CartItem item : items) {
             if (item.getProduct().equals(product)) {
                 return item;
@@ -119,7 +107,6 @@ public class ShoppingCart {
 
     @Override
     public String toString() {
-        return "ShoppingCart{items=" + items
-                + ", total=" + getTotal() + "}";
+        return "ShoppingCart{items=" + items + ", total=" + getTotal() + "}";
     }
 }

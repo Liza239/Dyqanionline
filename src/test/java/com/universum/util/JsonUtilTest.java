@@ -13,14 +13,13 @@ class JsonUtilTest {
     void clothingObjectToJsonAndBack() {
         Clothing original = new Clothing(1, "Polo", "Bluzë pambuku", 19.99, 10, "M", "Blu");
 
-        String json = JsonUtil.toJson(original);
         Product restored = JsonUtil.fromJson(JsonUtil.toJson(original), Product.class);
 
-        assertTrue(restored instanceof Clothing);
+        assertInstanceOf(Clothing.class, restored);
         Clothing c = (Clothing) restored;
         assertEquals(1, c.getId());
         assertEquals("Polo", c.getName());
-        asserEquals("Bluzë pambuku", c.getDescription());
+        assertEquals("Bluzë pambuku", c.getDescription());
         assertEquals(19.99, c.getPrice(), 0.001);
         assertEquals(10, c.getStock());
         assertEquals("M", c.getSize());
@@ -67,5 +66,4 @@ class JsonUtilTest {
     void jsonIGabuarRefuzohet() {
         assertThrows(RuntimeException.class, () -> JsonUtil.fromJson("{ jo json", Product.class));
     }
-}
 }
