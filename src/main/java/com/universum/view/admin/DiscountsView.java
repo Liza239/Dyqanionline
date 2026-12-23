@@ -1,4 +1,3 @@
-
 package com.universum.view.admin;
 
 import com.universum.view.AdminLayout;

@@ -34,7 +34,6 @@ public class CartItem {
         this.quantity = quantity;
     }
 
-    //shton sasine
     public void addQuantity(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Sasia për shtim duhet të jetë më e madhe se 0.");
@@ -43,7 +42,6 @@ public class CartItem {
         quantity = Math.addExact(quantity, amount);
     }
 
-    //logarit cmimin total te artikullit
     public double getSubtotal() {
         return product.getPrice() * quantity;
     }

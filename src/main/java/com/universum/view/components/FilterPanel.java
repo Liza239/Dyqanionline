@@ -1,4 +1,3 @@
-
 package com.universum.view.components;
 
 public class FilterPanel {
